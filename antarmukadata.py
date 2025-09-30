@@ -9,8 +9,6 @@ from docx.shared import Inches
 import tempfile
 import plotly.io as pio
 
-
-
 # --- KONFIGURASI ---
 st.set_page_config(page_title="SCRAPING PRODUK TOKOPEDIA", layout="wide")
 st.markdown(
@@ -83,7 +81,7 @@ df = pd.read_excel(file_path)
 
 # --- 1. DATA AWAL ---
 st.subheader("Data Awal")
-st.dataframe(df, width="stretch")
+st.dataframe(df, use_container_width=True)   # ✅ PERBAIKAN
 
 # --- 2. FILTER PERTAMA ---
 col1, col2, col3 = st.columns(3)
@@ -155,7 +153,7 @@ for col in ["HARGA", "TERJUAL"]:
         filtered_df[col] = pd.to_numeric(filtered_df[col], errors="coerce")
 
 st.subheader("Hasil Filter")
-st.dataframe(filtered_df, use_container_width=True)
+st.dataframe(filtered_df, use_container_width=True)   # ✅ PERBAIKAN
 
 # --- 3. FILTER KEDUA ---
 order_option_label = st.selectbox(
@@ -193,7 +191,7 @@ elif value_option is None and order_option is not None:
     final_df = final_df.sort_values(by=default_col_option, ascending=ascending).head(10)
 
 st.subheader("Hasil Filter Akhir")
-st.dataframe(final_df, use_container_width=True)
+st.dataframe(final_df, use_container_width=True)     # ✅ PERBAIKAN
 
 # --- RATA-RATA HARGA ---
 rata_rata_harga = None
@@ -281,7 +279,7 @@ if y_col and not final_df.empty:
         xaxis=dict(tickangle=-45, automargin=True),
         yaxis=dict(automargin=True)
     )
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(fig, use_container_width=True)
 
     # --- Download PNG ---
     buf = io.BytesIO()
@@ -365,6 +363,6 @@ else:
         st.download_button(
             label="📥 Download Laporan (DOCX)",
             data=f,
-            file_name="laporan_tokopedia.docx",
+            file_name="laporan_tokopedia.docAx",
             mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         )
